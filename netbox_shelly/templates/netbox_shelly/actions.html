@@ -1,0 +1,22 @@
+<div class="d-flex gap-2 mb-3">
+  {% if perms.netbox_shelly.add_assignment %}
+    <a class="btn btn-primary" href="{% url 'plugins:netbox_shelly:assignment_add' %}{% if object %}?device={{ object.pk }}{% endif %}">Adicionar associação</a>
+  {% endif %}
+  {% if perms.netbox_shelly.change_assignment and rows %}
+    <form method="post" id="bulk-form" action="{% url 'plugins:netbox_shelly:bulk_edit' %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-primary" type="submit">Editar selecção</button>
+    </form>
+  {% endif %}
+  {% if perms.netbox_shelly.change_assignment and selected_script and rows %}
+    <form method="post" action="{% url 'plugins:netbox_shelly:bulk_edit' %}">
+      {% csrf_token %}
+      <input type="hidden" name="script" value="{{ selected_script }}">
+      <input type="hidden" name="channel" value="{{ selected_channel }}">
+      <button class="btn btn-outline-primary" type="submit" name="all_filtered" value="yes">Editar todos os resultados</button>
+    </form>
+  {% endif %}
+</div>
+{% if in_branch %}
+  <div class="alert alert-info">Estás numa branch. O worker apenas aplica alterações já integradas na main. Os resultados apresentados são da main.</div>
+{% endif %}

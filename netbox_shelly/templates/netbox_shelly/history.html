@@ -1,0 +1,33 @@
+{% extends "base/layout.html" %}
+{% block title %}Instalações Shelly{% endblock %}
+{% block content %}
+  <h1 class="page-title mb-3">Instalações Shelly</h1>
+  {% if in_branch %}<div class="alert alert-info">Histórico da main.</div>{% endif %}
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>Dispositivo</th><th>Script</th><th>Versão</th><th>Modo</th><th>Resultado</th><th>Data</th><th>Operação</th></tr></thead>
+      <tbody>{% for item in page_obj %}
+        <tr>
+          <td>{{ item.device_name }}</td><td>{{ item.artifact.script }}</td>
+          <td><code title="{{ item.artifact.version }}">{{ item.artifact.version|truncatechars:24 }}</code></td>
+          <td>{% if item.simulated %}Simulação{% else %}Laboratório{% endif %}</td>
+          <td>{{ item.get_status_display }}{% if item.detail %}<div class="small">{{ item.detail }}</div>{% endif %}</td>
+          <td>{{ item.updated }}</td>
+          <td>
+            {% if item.resumed_at %}
+              Retomada por {{ item.resumed_by }} em {{ item.resumed_at }}
+            {% elif perms.netbox_shelly.change_installation and not in_branch %}
+              {% if item.status == "blocked" or item.status == "restored" or item.status == "failed" %}
+                <form method="post" action="{% url 'plugins:netbox_shelly:resume' item.pk %}">
+                  {% csrf_token %}<label><input type="checkbox" name="verified" value="yes" required> Equipamento verificado</label>
+                  <button class="btn btn-sm btn-outline-primary" type="submit">Retomar</button>
+                </form>
+              {% endif %}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="7">Ainda não há instalações.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% include "netbox_shelly/pagination.html" %}
+{% endblock %}

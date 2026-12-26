@@ -1,0 +1,40 @@
+{% extends "base/layout.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <h1 class="page-title mb-3">{{ title }}</h1>
+  {% if in_branch %}
+    <div class="alert alert-info">As alterações ficam nesta branch até ao merge para a main. O merge coloca as novas versões em fila para reconciliação.</div>
+  {% elif confirm %}
+    <div class="alert alert-warning">
+      <strong>Confirmar alteração de produção na main.</strong>
+      Guardar aplica a configuração na próxima reconciliação. Neste MVP, as instalações em PRD são simuladas.
+      Se mudares uma associação para DEV/TST no Shelly de laboratório, a instalação pode ser real.
+    </div>
+    {% if form.cleaned_data.policy == "auto" %}
+      <p>As associações vão seguir as novas versões do canal escolhido, incluindo a actual versão elegível.</p>
+    {% endif %}
+  {% endif %}
+  {% if selection %}
+    <p>Associações afectadas</p>
+    <ul>{% for row in selection %}<li>{{ row.device }} · {{ row.script }}</li>{% endfor %}</ul>
+  {% endif %}
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% for pk in selected_ids %}<input type="hidden" name="selected" value="{{ pk }}">{% endfor %}
+    {% if confirm %}<input type="hidden" name="confirm" value="yes">{% endif %}
+    <div class="card-body">
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="mb-3">
+          {{ field.label_tag }} {{ field }} {{ field.errors }}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="card-footer d-flex gap-2">
+      <button class="btn btn-primary" type="submit">
+        {% if confirm %}Confirmar e guardar na main{% else %}Guardar{% endif %}
+      </button>
+      <a class="btn btn-outline-secondary" href="{% url 'plugins:netbox_shelly:assignment_list' %}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

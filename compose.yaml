@@ -1,0 +1,73 @@
+x-netbox: &netbox
+  image: netbox-shelly:local
+  user: "netbox:root"
+  environment:
+    DB_HOST: postgres
+    DB_NAME: netbox
+    DB_USER: netbox
+    DB_PASSWORD: netbox-local
+    REDIS_HOST: redis
+    REDIS_CACHE_HOST: redis
+    SECRET_KEY: "local-development-only-netbox-shelly-52cb0ab0c2-compose"
+    SHELLY_BRANCHING: ${SHELLY_BRANCHING:-1}
+    SHELLY_GIT_URL: ${SHELLY_GIT_URL:-/development/demo-repo}
+    SHELLY_LAB_FILE: ${SHELLY_LAB_FILE:-}
+    SHELLY_RECONCILE: ${SHELLY_RECONCILE:-1}
+  volumes:
+    - .:/opt/netbox-shelly:ro
+    - ./development:/development:ro
+    - ./development/plugins.py:/etc/netbox-shelly/plugins.py:ro
+    - git-cache:/var/lib/netbox-shelly
+services:
+  netbox:
+    <<: *netbox
+    build: .
+    command:
+      - /bin/bash
+      - -ec
+      - |
+        python manage.py migrate --noinput
+        python manage.py collectstatic --noinput
+        exec python manage.py runserver 0.0.0.0:8080 --insecure --noreload
+    ports:
+      - "127.0.0.1:${NETBOX_PORT:-8000}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/login/"]
+      interval: 10s
+      timeout: 5s
+      start_period: 600s
+      retries: 12
+  worker:
+    <<: *netbox
+    depends_on:
+      netbox:
+        condition: service_healthy
+    command: ["/opt/netbox/venv/bin/python", "/opt/netbox/netbox/manage.py", "rqworker"]
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: netbox
+      POSTGRES_USER: netbox
+      POSTGRES_PASSWORD: netbox-local
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "netbox", "-d", "netbox"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: valkey/valkey:9.1-alpine
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  postgres-data:
+  git-cache:

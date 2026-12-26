@@ -1,0 +1,28 @@
+{% extends "base/layout.html" %}
+{% block title %}Associações Shelly{% endblock %}
+{% block content %}
+  <h1 class="page-title mb-3">Associações Shelly</h1>
+  <form method="get" class="d-flex flex-wrap gap-3 align-items-end mb-3">
+    <div>
+      <label class="form-label" for="script-filter">Script</label>
+      <select class="form-select" name="script" id="script-filter">
+        <option value="">Todos</option>
+        {% for script in scripts %}
+          <option value="{{ script.pk }}"{% if selected_script == script.pk|stringformat:"s" %} selected{% endif %}>{{ script }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="channel-filter">Canal</label>
+      <select class="form-select" name="channel" id="channel-filter">
+        <option value="">Todos</option>
+        {% for value, label in channels %}
+          <option value="{{ value }}"{% if selected_channel == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-outline-primary" type="submit">Filtrar</button>
+  </form>
+  {% include "netbox_shelly/actions.html" %}
+  {% include "netbox_shelly/assignment_table.html" %}
+{% endblock %}
