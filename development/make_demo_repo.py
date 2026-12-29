@@ -1,10 +1,11 @@
-"""Cria um repositório Git de demonstração sem substituir dados existentes."""
-import json
+"""Create a local Git fixture with a single- and a multi-component application."""
+import os
 from pathlib import Path
+import shutil
 import subprocess
 
-
-root = Path(__file__).parent / "demo-repo"
+root = Path(__file__).parent / "applications-demo-repo"
+example = Path(__file__).parent.parent / "examples"
 
 
 def git(*args):
@@ -12,22 +13,10 @@ def git(*args):
 
 
 if not root.exists():
-    # O worker do contentor usa um UID diferente do utilizador local.
-    import os
-
     os.umask(0o022)
-    root.mkdir()
-    git("init", "-b", "prd")
+    shutil.copytree(example, root)
+    git("init", "-b", "trunk")
     git("config", "user.name", "NetBox Shelly Demo")
     git("config", "user.email", "demo@example.invalid")
-    for version in ("1.0.0", "1.1.0"):
-        (root / "shelly.json").write_text(json.dumps({"scripts": [
-            {"name": "ha_watchdog", "path": "fixture.js", "version": version},
-            {"name": "diagnostico", "path": "diagnostico.js", "version": version},
-        ]}, indent=2) + "\n")
-        (root / "fixture.js").write_text(f'print("Simulação watchdog {version}");\n')
-        (root / "diagnostico.js").write_text(f'print("Diagnóstico NetBox Shelly {version}");\n')
-        git("add", "shelly.json", "fixture.js", "diagnostico.js")
-        git("commit", "-m", version)
-    git("branch", "dev")
-    git("branch", "tst")
+    git("add", ".")
+    git("commit", "-m", "Application fixture")

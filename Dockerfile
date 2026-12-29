@@ -1,4 +1,8 @@
-FROM python:3.12-slim-bookworm
+ARG PYTHON_VERSION=3.12
+FROM python:${PYTHON_VERSION}-slim-bookworm
+ARG NETBOX_VERSION=4.7.8
+ARG BRANCHING_VERSION=1.2.5
+ARG SHELLY_BRANCHING=1
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -14,11 +18,13 @@ RUN --mount=type=secret,id=build_ca \
     && apt-get install -y --no-install-recommends ca-certificates curl git \
     && rm -rf /var/lib/apt/lists/* \
     && curl --fail --silent --show-error --location --retry 3 \
-        https://codeload.github.com/netbox-community/netbox/tar.gz/refs/tags/v4.7.8 \
+        "https://codeload.github.com/netbox-community/netbox/tar.gz/refs/tags/v${NETBOX_VERSION}" \
        | tar -xz --strip-components=1 -C /opt/netbox \
     && python -m venv /opt/netbox/venv \
     && sed 's/psycopg\[c,pool\]/psycopg[binary,pool]/' /opt/netbox/requirements.txt > /tmp/netbox-requirements.txt \
-    && /opt/netbox/venv/bin/pip install --no-cache-dir -r /tmp/netbox-requirements.txt netboxlabs-netbox-branching==1.2.5 \
+    && branching=() \
+    && if [ "$SHELLY_BRANCHING" = 1 ]; then branching=("netboxlabs-netbox-branching==${BRANCHING_VERSION}"); fi \
+    && /opt/netbox/venv/bin/pip install --no-cache-dir -r /tmp/netbox-requirements.txt dulwich "${branching[@]}" \
     && useradd --system --no-create-home --uid 999 --gid 0 netbox \
     && mkdir -p static media scripts reports project-static/docs /var/lib/netbox-shelly \
     && chown netbox:root static media scripts reports /var/lib/netbox-shelly

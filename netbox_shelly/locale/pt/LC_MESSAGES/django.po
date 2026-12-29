@@ -1,0 +1,616 @@
+# European Portuguese translations for NetBox Shelly.
+
+msgid ""
+msgstr "Project-Id-Version: NetBox Shelly 0.6.0\nLanguage: pt_PT\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A component failed the final runtime check."
+msgstr "Um componente falhou a verificação final de execução."
+
+msgid "A component file is missing or exceeds the size limit."
+msgstr "Falta um ficheiro de componente ou excede o limite de tamanho."
+
+msgid "A component name collides with an unmanaged script."
+msgstr "O nome de um componente coincide com o de um script não gerido."
+
+msgid "A component refers to an unknown dependency."
+msgstr "Um componente referencia uma dependência desconhecida."
+
+msgid "A component script is empty or contains invalid characters."
+msgstr "O script de um componente está vazio ou contém caracteres inválidos."
+
+msgid "A conflicting slot prevents recovery."
+msgstr "Um conflito de slots impede a recuperação."
+
+msgid "A managed component is missing or changed identity."
+msgstr "Falta um componente gerido ou a sua identidade mudou."
+
+msgid "A parameter default has the wrong type."
+msgstr "O valor predefinido de um parâmetro tem o tipo errado."
+
+msgid "A referenced file is not UTF-8."
+msgstr "Um ficheiro referenciado não está em UTF-8."
+
+msgid "A removed component is still present."
+msgstr "Um componente removido continua presente."
+
+msgid "A revision is immutable."
+msgstr "Uma revisão é imutável."
+
+msgid "A second operator must approve promotions."
+msgstr "As promoções exigem aprovação de outro operador."
+
+msgid "A secret must be a string and cannot have a default value."
+msgstr "Uma credencial tem de ser texto e não pode ter valor predefinido."
+
+msgid "A slot changed identity during recovery."
+msgstr "A identidade de um slot mudou durante a recuperação."
+
+msgid "Absent"
+msgstr "Ausente"
+
+msgid "Action"
+msgstr "Ação"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Allow explicit uninstallation"
+msgstr "Permitir desinstalação explícita"
+
+msgid "Always simulate"
+msgstr "Simular sempre"
+
+msgid "An equipment parameter is missing or has the wrong type."
+msgstr "Falta um parâmetro do equipamento ou o seu tipo está errado."
+
+msgid "An equipment parameter is not declared by this revision."
+msgstr "A revisão não declara um parâmetro do equipamento."
+
+msgid "An operation is already queued for this application."
+msgstr "Já existe uma operação em fila para esta aplicação."
+
+msgid "An operation was interrupted. Verify the device."
+msgstr "Uma operação foi interrompida. Verifica o equipamento."
+
+msgid "Another user must review this promotion."
+msgstr "A promoção tem de ser revista por outro utilizador."
+
+msgid "Application"
+msgstr "Aplicação"
+
+msgid "Application catalogue"
+msgstr "Catálogo de aplicações"
+
+msgid "Application distribution changes must be made on main."
+msgstr "As alterações de distribuição têm de ser feitas na main."
+
+msgid "Application identifiers must be unique."
+msgstr "Os identificadores das aplicações têm de ser únicos."
+
+msgid "Applications"
+msgstr "Aplicações"
+
+msgid "Approve"
+msgstr "Aprovar"
+
+msgid "Approved"
+msgstr "Aprovada"
+
+msgid "Archive"
+msgstr "Arquivar"
+
+msgid "Associate devices"
+msgstr "Associar equipamentos"
+
+msgid "Authorized applications"
+msgstr "Aplicações autorizadas"
+
+msgid "Automatic changes are on hold."
+msgstr "As alterações automáticas estão suspensas."
+
+msgid "Automatically install"
+msgstr "Instalar automaticamente"
+
+msgid "Automatically update"
+msgstr "Atualizar automaticamente"
+
+msgid "Blocked"
+msgstr "Bloqueado"
+
+msgid "Catalogue"
+msgstr "Catálogo"
+
+msgid "Channel"
+msgstr "Canal"
+
+msgid "Channel application"
+msgstr "Aplicação do canal"
+
+msgid "Channel conflict"
+msgstr "Conflito de canais"
+
+msgid "Channel conflicts"
+msgstr "Conflitos de canais"
+
+msgid "Channel memberships saved."
+msgstr "Associações ao canal guardadas."
+
+msgid "Compatibility"
+msgstr "Compatibilidade"
+
+msgid "Complete"
+msgstr "Concluída"
+
+msgid "Component dependencies contain a cycle."
+msgstr "As dependências dos componentes contêm um ciclo."
+
+msgid "Component identifiers must be unique within an application."
+msgstr "Os identificadores dos componentes têm de ser únicos na aplicação."
+
+msgid "Components"
+msgstr "Componentes"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Confirm memberships"
+msgstr "Confirmar associações"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Credential references"
+msgstr "Referências de credenciais"
+
+msgid "Data Source"
+msgstr "Fonte de dados"
+
+msgid "Decision"
+msgstr "Decisão"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete revision"
+msgstr "Eliminar revisão"
+
+msgid "Description"
+msgstr "Descrição"
+
+msgid "Desired"
+msgstr "Pretendida"
+
+msgid "Destination channel"
+msgstr "Canal de destino"
+
+msgid "Device"
+msgstr "Equipamento"
+
+msgid "Devices"
+msgstr "Equipamentos"
+
+msgid "Disabled channel"
+msgstr "Canal desativado"
+
+msgid "Discover"
+msgstr "Descobrir"
+
+msgid "Discovered"
+msgstr "Descoberta"
+
+msgid "Distribution"
+msgstr "Distribuição"
+
+msgid "Distribution Channels"
+msgstr "Canais de distribuição"
+
+msgid "Documentation"
+msgstr "Documentação"
+
+msgid "Drift detected"
+msgstr "Divergência detetada"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit channel"
+msgstr "Editar canal"
+
+msgid "Enabled"
+msgstr "Ativo"
+
+msgid "Equipment parameters"
+msgstr "Parâmetros do equipamento"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Filter devices"
+msgstr "Filtrar equipamentos"
+
+msgid "Fixed"
+msgstr "Fixa"
+
+msgid "Follow source"
+msgstr "Acompanhar a origem"
+
+msgid "History"
+msgstr "Histórico"
+
+msgid "Hold automatic changes"
+msgstr "Suspender alterações automáticas"
+
+msgid "Import as a new application"
+msgstr "Importar como nova aplicação"
+
+msgid "Import selected"
+msgstr "Importar seleção"
+
+msgid "Imported"
+msgstr "Importada"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Installations"
+msgstr "Instalações"
+
+msgid "Installed"
+msgstr "Instalada"
+
+msgid "Insufficient script capacity for a coordinated update."
+msgstr "A capacidade de scripts é insuficiente para uma atualização coordenada."
+
+msgid "Intervention required"
+msgstr "Requer intervenção"
+
+msgid "Invalid manifest field at %(path)s (%(rule)s)."
+msgstr "Campo inválido no manifesto em %(path)s (%(rule)s)."
+
+msgid "Invalid script inventory."
+msgstr "Inventário de scripts inválido."
+
+msgid "Legacy installation history"
+msgstr "Histórico de instalações anterior"
+
+msgid "Legacy promotion history"
+msgstr "Histórico de promoções anterior"
+
+msgid "Link application"
+msgstr "Disponibilizar aplicação"
+
+msgid "Link each application to the destination channel first."
+msgstr "Disponibiliza primeiro cada aplicação no canal de destino."
+
+msgid "Link to an existing application"
+msgstr "Ligar a uma aplicação existente"
+
+msgid "Managed component code was modified externally."
+msgstr "O código de um componente gerido foi alterado externamente."
+
+msgid "Managed components"
+msgstr "Componentes geridos"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Migrated application"
+msgstr "Aplicação migrada"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Next"
+msgstr "Seguinte"
+
+msgid "No channel authorizes this installation"
+msgstr "Nenhum canal autoriza esta instalação"
+
+msgid "No current channel authorizes this application."
+msgstr "Nenhum canal atual autoriza esta aplicação."
+
+msgid "No matching devices."
+msgstr "Nenhum equipamento corresponde aos filtros."
+
+msgid "No records."
+msgstr "Sem registos."
+
+msgid "No revision is authorized."
+msgstr "Nenhuma revisão está autorizada."
+
+msgid "Observed"
+msgstr "Observada"
+
+msgid "Only a previously installed revision can be restored without a channel."
+msgstr "Sem canal, só é possível repor uma revisão anteriormente instalada."
+
+msgid "Operations"
+msgstr "Operações"
+
+msgid "Page %(current)s of %(total)s"
+msgstr "Página %(current)s de %(total)s"
+
+msgid "Pagination"
+msgstr "Paginação"
+
+msgid "Pending"
+msgstr "Pendente"
+
+msgid "Policy"
+msgstr "Política"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Previous state restored"
+msgstr "Estado anterior reposto"
+
+msgid "Promote channel revisions"
+msgstr "Promover revisões do canal"
+
+msgid "Promote revisions"
+msgstr "Promover revisões"
+
+msgid "Promotions"
+msgstr "Promoções"
+
+msgid "Public parameters"
+msgstr "Parâmetros públicos"
+
+msgid "Queued"
+msgstr "Em fila"
+
+msgid "RPC preflight failed."
+msgstr "A verificação inicial por RPC falhou."
+
+msgid "Ready"
+msgstr "Pronta"
+
+msgid "Reason"
+msgstr "Justificação"
+
+msgid "Reconciliation is in progress. Try again."
+msgstr "A reconciliação está em curso. Tenta novamente."
+
+msgid "Recovery could not be verified. Inspect the device."
+msgstr "Não foi possível verificar a recuperação. Inspeciona o equipamento."
+
+msgid "Recovery verification failed."
+msgstr "Falhou a verificação da recuperação."
+
+msgid "Reject"
+msgstr "Rejeitar"
+
+msgid "Rejected"
+msgstr "Rejeitada"
+
+msgid "Remove link"
+msgstr "Remover ligação"
+
+msgid "Remove membership"
+msgstr "Remover associação"
+
+msgid "Remove selected memberships"
+msgstr "Remover associações selecionadas"
+
+msgid "Require a second operator"
+msgstr "Exigir outro operador"
+
+msgid "Require confirmation"
+msgstr "Exigir confirmação"
+
+msgid "Resolve the channel conflict before requesting an operation."
+msgstr "Resolve o conflito de canais antes de pedir uma operação."
+
+msgid "Resolve the channel conflict or device incident first."
+msgstr "Resolve primeiro o conflito de canais ou o problema do equipamento."
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Review all filtered devices"
+msgstr "Rever todos os equipamentos filtrados"
+
+msgid "Review changes"
+msgstr "Rever alterações"
+
+msgid "Review selected devices"
+msgstr "Rever equipamentos selecionados"
+
+msgid "Revision"
+msgstr "Revisão"
+
+msgid "Revisions"
+msgstr "Revisões"
+
+msgid "Rollback"
+msgstr "Repor revisão"
+
+msgid "Running"
+msgstr "Em execução"
+
+msgid "Select"
+msgstr "Selecionar"
+
+msgid "Select a synchronized native Data Source with an application manifest."
+msgstr "Seleciona uma fonte de dados nativa sincronizada com um manifesto de aplicações."
+
+msgid "Select applications from the current catalogue."
+msgstr "Seleciona aplicações do catálogo atual."
+
+msgid "Select at least one device."
+msgstr "Seleciona pelo menos um equipamento."
+
+msgid "Select one revision per application."
+msgstr "Seleciona uma revisão por aplicação."
+
+msgid "Select the source to follow."
+msgstr "Seleciona a origem a acompanhar."
+
+msgid "Selected applications were imported."
+msgstr "As aplicações selecionadas foram importadas."
+
+msgid "Simulate before applying"
+msgstr "Simular antes de aplicar"
+
+msgid "Simulated"
+msgstr "Simulada"
+
+msgid "Source"
+msgstr "Origem"
+
+msgid "Source channel"
+msgstr "Canal de origem"
+
+msgid "Sources"
+msgstr "Origens"
+
+msgid "Start on boot"
+msgstr "Arrancar ao ligar"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Synchronized source"
+msgstr "Origem sincronizada"
+
+msgid "The Shelly generation is incompatible."
+msgstr "A geração do Shelly é incompatível."
+
+msgid "The Shelly model is incompatible."
+msgstr "O modelo Shelly é incompatível."
+
+msgid "The application exceeds the supported number of script slots."
+msgstr "A aplicação excede o número de slots de scripts suportado."
+
+msgid "The application is absent from the current manifest."
+msgstr "A aplicação está ausente do manifesto atual."
+
+msgid "The application is already linked to this channel."
+msgstr "A aplicação já está disponível neste canal."
+
+msgid "The application is archived."
+msgstr "A aplicação está arquivada."
+
+msgid "The application manifest is missing or exceeds the size limit."
+msgstr "Falta o manifesto de aplicações ou excede o limite de tamanho."
+
+msgid "The application manifest schema version is unsupported."
+msgstr "A versão do esquema do manifesto de aplicações não é suportada."
+
+msgid "The application snapshot exceeds the size limit."
+msgstr "A revisão da aplicação excede o limite de tamanho."
+
+msgid "The authorized revision changed."
+msgstr "A revisão autorizada mudou."
+
+msgid "The available script capacity could not be determined."
+msgstr "Não foi possível determinar a capacidade de scripts disponível."
+
+msgid "The channel does not permit uninstallation."
+msgstr "O canal não permite a desinstalação."
+
+msgid "The channel or its authorized revision changed. Reject this request and create another."
+msgstr "O canal ou a revisão autorizada mudou. Rejeita este pedido e cria outro."
+
+msgid "The component runtime state differs from the deployment."
+msgstr "O estado de execução do componente diverge da instalação."
+
+msgid "The device is unreachable."
+msgstr "O equipamento está inacessível."
+
+msgid "The device manufacturer is incompatible."
+msgstr "O fabricante do equipamento é incompatível."
+
+msgid "The distribution definition is invalid."
+msgstr "A definição de distribuição é inválida."
+
+msgid "The documentation file is missing or exceeds the size limit."
+msgstr "Falta o ficheiro de documentação ou excede o limite de tamanho."
+
+msgid "The equipment identity differs from the stored installation."
+msgstr "A identidade do equipamento diverge da instalação guardada."
+
+msgid "The managed component state could not be verified."
+msgstr "Não foi possível verificar o estado dos componentes geridos."
+
+msgid "The manifest contains a duplicate JSON key."
+msgstr "O manifesto contém uma chave JSON duplicada."
+
+msgid "The manifest contains an invalid JSON number."
+msgstr "O manifesto contém um número JSON inválido."
+
+msgid "The manifest contains an unsafe file path."
+msgstr "O manifesto contém um caminho de ficheiro inseguro."
+
+msgid "The manifest must contain valid UTF-8 JSON."
+msgstr "O manifesto tem de conter JSON válido em UTF-8."
+
+msgid "The minimum firmware version cannot be confirmed."
+msgstr "Não foi possível confirmar a versão mínima de firmware."
+
+msgid "The previous components were restored and verified."
+msgstr "Os componentes anteriores foram repostos e verificados."
+
+msgid "The promotion was already reviewed."
+msgstr "A promoção já foi revista."
+
+msgid "The requested action does not match the installation state."
+msgstr "A ação pedida não corresponde ao estado da instalação."
+
+msgid "The revision belongs to another application."
+msgstr "A revisão pertence a outra aplicação."
+
+msgid "The revision cannot be authorized for this channel."
+msgstr "A revisão não pode ser autorizada para este canal."
+
+msgid "The script inventory changed during recovery."
+msgstr "O inventário de scripts mudou durante a recuperação."
+
+msgid "The selected manifest identifier must match the existing application."
+msgstr "O identificador do manifesto tem de corresponder ao da aplicação existente."
+
+msgid "The source belongs to another application."
+msgstr "A origem pertence a outra aplicação."
+
+msgid "The source changed during discovery. Try again after synchronization."
+msgstr "A origem mudou durante a descoberta. Tenta novamente após a sincronização."
+
+msgid "The source channel does not authorize this revision."
+msgstr "O canal de origem não autoriza esta revisão."
+
+msgid "The source has no successful current synchronization."
+msgstr "A origem não tem uma sincronização atual bem-sucedida."
+
+msgid "The synchronized catalogue exceeds the size limit."
+msgstr "O catálogo sincronizado excede o limite de tamanho."
+
+msgid "This declared version has multiple revisions."
+msgstr "Esta versão declarada tem várias revisões."
+
+msgid "This object is referenced. Disable or archive it instead."
+msgstr "Há referências a este objeto. Podes desativá-lo ou arquivá-lo."
+
+msgid "This rollback requires a channel promotion first."
+msgstr "Esta reposição exige primeiro uma promoção no canal."
+
+msgid "This source identifier is already linked to another application."
+msgstr "O identificador nesta origem já está ligado a outra aplicação."
+
+msgid "Unarchive"
+msgstr "Desarquivar"
+
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+msgid "Unknown"
+msgstr "Desconhecido"
+
+msgid "Unreachable"
+msgstr "Inacessível"
+
+msgid "Update"
+msgstr "Atualizar"
+
+msgid "Version"
+msgstr "Versão"

@@ -1,0 +1,40 @@
+{% extends "base/layout.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <h1 class="page-title mb-3">{{ title }}</h1>
+  {% if simulation %}<div class="alert alert-info">Simulação global activa.</div>{% endif %}
+  {% if in_branch %}<div class="alert alert-info">A configuração das origens e canais é gerida na main.</div>{% endif %}
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>Nome</th>
+        {% if section == "repositorios" %}<th>Origem</th><th>Última tentativa</th><th>Intervalo</th>
+        {% elif section == "canais" %}<th>Política inicial</th><th>Confirmação</th><th>Aprovação</th><th>Simular sempre</th>
+        {% else %}<th>Referência</th>{% endif %}
+        <th>Estado</th><th></th>
+      </tr></thead>
+      <tbody>{% for row in rows %}
+        <tr><td>{{ row }}</td>
+          {% if section == "repositorios" %}
+            <td>{{ row.url }}</td><td>{{ row.checked|default:"Por sincronizar" }}</td><td>{{ row.interval }} min</td>
+          {% elif section == "canais" %}
+            <td>{{ row.get_policy_display }}</td><td>{{ row.confirmation|yesno:"Sim,Não" }}</td>
+            <td>{{ row.approval|yesno:"Sim,Não" }}</td><td>{{ row.simulate|yesno:"Sim,Não" }}</td>
+          {% else %}<td>{{ row.get_kind_display }} {{ row.ref }}</td>{% endif %}
+          <td>{% if not row.enabled %}Suspenso{% elif row.error %}{{ row.error }}{% else %}Activo{% endif %}</td>
+          <td>{% if can_change %}<a href="{% url edit_url row.pk %}">Editar</a>{% endif %}</td>
+        </tr>
+      {% empty %}<tr><td colspan="6">Sem registos.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% if form %}
+    <form method="post" class="card mt-3">
+      {% csrf_token %}
+      <div class="card-header">{% if editing %}Editar{% else %}Adicionar{% endif %}</div>
+      <div class="card-body">{{ form.as_p }}</div>
+      <div class="card-footer">
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        {% if editing %}<a href="{% url list_url %}" class="btn">Cancelar</a>{% endif %}
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}

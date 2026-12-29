@@ -1,0 +1,22 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Associate devices" %} · {{ channel }}{% endblock %}
+{% block content %}
+<details class="mb-3"><summary>{% translate "Filter devices" %}</summary>
+<form method="get" class="card card-body">{{ filter_form.as_p }}<button class="btn btn-secondary">{% translate "Filter" %}</button></form>
+</details>
+<form method="post">
+{% csrf_token %}
+{% if token %}
+  <input type="hidden" name="confirm" value="{{ token }}">
+  {% if all_devices %}<input type="hidden" name="all_devices" value="yes">{% endif %}
+  <ul>{% for device in selected %}<li>{{ device }}<input type="hidden" name="devices" value="{{ device.pk }}"></li>{% endfor %}</ul>
+  <button class="btn btn-primary">{% translate "Confirm memberships" %}</button>
+{% else %}
+  <ul>{% for device in page_obj %}<li><label><input type="checkbox" name="devices" value="{{ device.pk }}"> {{ device }} · {{ device.site }}</label></li>{% empty %}<li>{% translate "No matching devices." %}</li>{% endfor %}</ul>
+  <button class="btn btn-primary">{% translate "Review selected devices" %}</button>
+  <button class="btn btn-outline-primary" name="all_devices" value="yes">{% translate "Review all filtered devices" %}</button>
+{% endif %}
+</form>
+{% include "netbox_shelly/pagination.html" %}
+{% endblock %}

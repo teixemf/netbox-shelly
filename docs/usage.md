@@ -1,0 +1,20 @@
+# Utilização
+
+1. Em **Operations → Data Sources**, cria uma origem Git e sincroniza-a. O campo **Branch** em branco usa a branch principal. Um nome de branch seleciona essa branch. A seleção de uma tag pelo mesmo campo foi confirmada com o backend nativo Git e Dulwich num repositório de teste. Cria uma Data Source por referência quando precisares de acompanhar várias.
+2. Abre **Shelly → Catálogo**, seleciona a origem e importa uma ou várias aplicações. Usa **Ligar a uma aplicação existente** para associar a mesma aplicação de outra branch ou tag.
+3. Em **Canais de distribuição**, cria os canais com os nomes que escolheres. Em cada canal, disponibiliza as aplicações e escolhe **Manual**, **Fixa** ou **Acompanhar a origem**. O acompanhamento precisa de uma origem explícita. Uma revisão ou alteração do repositório por si só não instala software.
+4. Usa **Associar equipamentos** para filtrar por atributos nativos do inventário e confirmar a seleção. As associações são explícitas e persistentes. Se dois canais autorizarem revisões diferentes para o mesmo equipamento, resolve o conflito alterando a autorização ou removendo a associação.
+5. Em **Promoções**, seleciona as revisões a disponibilizar e confirma a pré-visualização. Se o canal exigir aprovação, outra pessoa com a permissão de revisão toma a decisão. A revisão autorizada anterior continua disponível até à aprovação. Um lote regista um resultado por aplicação.
+6. Em **Instalações**, abre o equipamento e a aplicação. Configura parâmetros e referências de credenciais e pede instalação, atualização, reposição ou desinstalação consoante as permissões e o estado atual. A autorização automática de instalação e atualização é independente. A desinstalação exige sempre um pedido explícito, e os canais ativos podem bloqueá-la. Remover uma associação deixa a instalação sem canal autorizado para revisão posterior.
+
+## Laboratório e recuperação
+
+O modo de simulação regista a operação e os componentes planeados. Um resultado simulado não altera o estado físico observado. Para executar num equipamento autorizado, configura o ficheiro de laboratório da 0.5.2 com endereço, identidade Shelly e os identificadores das aplicações permitidas. Podes usar `app:<id>` para identificar inequivocamente uma aplicação. Mantém o ficheiro de laboratório e as credenciais fora do Git. O worker verifica a identidade por RPC, usa os slots registados, confirma código, execução e arranque, e tenta compensar mudanças parciais. O arranque dependente é verificado durante a operação do worker. A ordem de arranque num reinício autónomo depende do firmware.
+
+Os parâmetros públicos e as referências são guardados no NetBox. O worker resolve nomes de ficheiros dentro do diretório de credenciais. O código final no Shelly contém os valores que a própria aplicação utiliza. Restringe a confiança na Data Source e o acesso ao equipamento em conformidade. As aplicações e os scripts sincronizados nunca são executados pelo servidor NetBox.
+
+A verificação de saúde confirma a presença, a identidade, o código e o estado de execução e arranque de cada componente. Uma aplicação pode ter lógica funcional que esta verificação não cobre. Se a recuperação não puder ser verificada, o worker mantém o registo em **Requer intervenção**. Usa a reposição explícita apenas após verificar o equipamento. A reposição física suspende mudanças automáticas subsequentes. As revisões utilizadas pelo histórico, autorizações ou instalações são protegidas contra eliminação.
+
+## Permissões
+
+Usa as permissões nativas de Data Sources e Data Files para descoberta, e os tipos de objetos Application, Channel, ChannelApplication, Membership, ApplicationPromotion, Deployment e Revision para operações do plugin. A aprovação usa a ação `review` de ApplicationPromotion. As ações `install`, `update`, `uninstall`, `rollback` e `use_credentials` são independentes em Deployment. As coleções da API do plugin são de leitura e excluem código e valores de credenciais. As operações de distribuição da 0.6 são efetuadas na main.

@@ -5,3 +5,4 @@ dist/
 .env
 development/lab.json
 development/demo-repo/
+development/applications-demo-repo/

@@ -13,8 +13,8 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('dcim', '0252_default_ordering_tiebreakers'),
-        ('extras', '0146_default_ordering_tiebreakers'),
+        ('dcim', '0250_cooling_infrastructure'),
+        ('extras', '0144_customfield_status'),
     ]
 
     operations = [

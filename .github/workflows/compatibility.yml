@@ -1,0 +1,57 @@
+name: NetBox compatibility
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      netbox:
+        description: NetBox tag without the v prefix
+        required: true
+      branching:
+        description: Compatible NetBox Branching version, or leave empty for NetBox alone
+        required: false
+      python:
+        description: Python version required by the selected NetBox release
+        default: '3.12'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  NETBOX_START_PERIOD: 30m
+
+jobs:
+  netbox:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        netbox: ['4.7.0', '4.7.1', '4.7.2', '4.7.3', '4.7.4', '4.7.5', '4.7.6', '4.7.7', '4.7.8']
+        branching: ['1.2.0', '1.2.5']
+        include:
+          - netbox: '4.8.0-beta1'
+            branching: '1.3.0b1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: make up check test
+        env:
+          NETBOX_VERSION: ${{ matrix.netbox }}
+          BRANCHING_VERSION: ${{ matrix.branching }}
+      - if: failure()
+        run: docker compose logs --tail=150
+
+  selected:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make up check test
+        env:
+          NETBOX_VERSION: ${{ inputs.netbox }}
+          BRANCHING_VERSION: ${{ inputs.branching }}
+          PYTHON_VERSION: ${{ inputs.python }}
+          SHELLY_BRANCHING: ${{ inputs.branching != '' && '1' || '0' }}
+      - if: failure()
+        run: docker compose logs --tail=150

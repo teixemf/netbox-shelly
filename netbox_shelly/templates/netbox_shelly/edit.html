@@ -6,9 +6,8 @@
     <div class="alert alert-info">As alterações ficam nesta branch até ao merge para a main. O merge coloca as novas versões em fila para reconciliação.</div>
   {% elif confirm %}
     <div class="alert alert-warning">
-      <strong>Confirmar alteração de produção na main.</strong>
-      Guardar aplica a configuração na próxima reconciliação. Neste MVP, as instalações em PRD são simuladas.
-      Se mudares uma associação para DEV/TST no Shelly de laboratório, a instalação pode ser real.
+      <strong>Confirmar alteração do canal na main.</strong>
+      Guardar aplica a configuração na próxima reconciliação.
     </div>
     {% if form.cleaned_data.policy == "auto" %}
       <p>As associações vão seguir as novas versões do canal escolhido, incluindo a actual versão elegível.</p>

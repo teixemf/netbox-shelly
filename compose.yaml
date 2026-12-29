@@ -11,7 +11,9 @@ x-netbox: &netbox
     SECRET_KEY: "local-development-only-netbox-shelly-52cb0ab0c2-compose"
     SHELLY_BRANCHING: ${SHELLY_BRANCHING:-1}
     SHELLY_GIT_URL: ${SHELLY_GIT_URL:-/development/demo-repo}
+    SHELLY_SIMULATE: ${SHELLY_SIMULATE:-1}
     SHELLY_LAB_FILE: ${SHELLY_LAB_FILE:-}
+    SHELLY_SECRET_DIRECTORY: ${SHELLY_SECRET_DIRECTORY:-}
     SHELLY_RECONCILE: ${SHELLY_RECONCILE:-1}
   volumes:
     - .:/opt/netbox-shelly:ro
@@ -21,7 +23,13 @@ x-netbox: &netbox
 services:
   netbox:
     <<: *netbox
-    build: .
+    build:
+      context: .
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.12}
+        SHELLY_BRANCHING: ${SHELLY_BRANCHING:-1}
+        NETBOX_VERSION: ${NETBOX_VERSION:-4.7.8}
+        BRANCHING_VERSION: ${BRANCHING_VERSION:-1.2.5}
     command:
       - /bin/bash
       - -ec
@@ -40,7 +48,7 @@ services:
       test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/login/"]
       interval: 10s
       timeout: 5s
-      start_period: 600s
+      start_period: ${NETBOX_START_PERIOD:-600s}
       retries: 12
   worker:
     <<: *netbox

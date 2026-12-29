@@ -4,13 +4,16 @@
   <h1 class="page-title mb-3">Catálogo de scripts Shelly</h1>
   <div class="table-responsive">
     <table class="table table-hover">
-      <thead><tr><th>Script</th><th>Canal</th><th>Versão</th><th>Commit</th><th>Versão do canal</th></tr></thead>
+      <thead><tr><th>Script</th><th>Canal</th><th>Versão</th><th>Commit</th><th>Versão Git</th>{% if perms.netbox_shelly.add_promotion and perms.netbox_shelly.view_promotion %}<th>Operação</th>{% endif %}</tr></thead>
       <tbody>{% for artifact in page_obj %}
-        <tr><td>{{ artifact.script }}</td><td>{{ artifact.get_channel_display }}</td>
+        <tr><td>{{ artifact.script }}</td><td>{{ artifact.channel }}</td>
           <td><code title="{{ artifact.version }}">{{ artifact.version|truncatechars:28 }}</code></td>
           <td><code title="{{ artifact.commit }}">{{ artifact.commit|truncatechars:14 }}</code></td>
-          <td>{% if artifact.current %}Actual{% else %}Anterior{% endif %}</td></tr>
-      {% empty %}<tr><td colspan="5">O catálogo está vazio.</td></tr>{% endfor %}</tbody>
+          <td>{% if artifact.current %}Actual{% else %}Anterior{% endif %}</td>
+          {% if perms.netbox_shelly.add_promotion and perms.netbox_shelly.view_promotion %}
+            <td><a href="{% url 'plugins:netbox_shelly:promote' artifact.pk %}">Promover</a></td>
+          {% endif %}</tr>
+      {% empty %}<tr><td colspan="6">O catálogo está vazio.</td></tr>{% endfor %}</tbody>
     </table>
   </div>
   {% include "netbox_shelly/pagination.html" %}

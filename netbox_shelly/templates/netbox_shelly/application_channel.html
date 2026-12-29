@@ -1,0 +1,36 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{{ channel }}{% endblock %}
+{% block content %}
+<p>{{ channel.description }}</p>
+{% if not channel.enabled %}<p class="alert alert-warning">{% translate "Disabled channel" %}</p>{% endif %}
+<div class="d-flex gap-2 mb-3">
+  {% if perms.netbox_shelly.change_channel %}<a class="btn btn-secondary" href="{% url 'plugins:netbox_shelly:app_channel_edit' channel.pk %}">{% translate "Edit channel" %}</a>{% endif %}
+  {% if perms.netbox_shelly.add_channelapplication %}<a class="btn btn-primary" href="{% url 'plugins:netbox_shelly:app_target_add' channel.pk %}">{% translate "Link application" %}</a>{% endif %}
+  {% if perms.netbox_shelly.add_applicationpromotion %}<a class="btn btn-outline-primary" href="{% url 'plugins:netbox_shelly:app_promote' %}?source={{ channel.pk }}">{% translate "Promote channel revisions" %}</a>{% endif %}
+  {% if perms.netbox_shelly.add_membership %}<a class="btn btn-primary" href="{% url 'plugins:netbox_shelly:app_memberships' channel.pk %}">{% translate "Associate devices" %}</a>{% endif %}
+  {% if perms.netbox_shelly.delete_channel %}<form method="post" action="{% url 'plugins:netbox_shelly:app_channel_delete' channel.pk %}">{% csrf_token %}<button class="btn btn-outline-danger">{% translate "Delete" %}</button></form>{% endif %}
+</div>
+{% if channel.approval %}<p>{% translate "A second operator must approve promotions." %}</p>{% endif %}
+{% if channel.simulate %}<p>{% translate "Always simulate" %}</p>{% endif %}
+<h2>{% translate "Applications" %}</h2>
+<ul>{% for target in targets %}<li class="mb-2">
+  <a href="{% url 'plugins:netbox_shelly:application' target.application_id %}">{{ target.application }}</a> · {{ target.get_policy_display }} · {{ target.revision|default:"—" }}{% if target.origin %} · {{ target.origin }}{% endif %}
+  {% if perms.netbox_shelly.change_channelapplication %}<a href="{% url 'plugins:netbox_shelly:app_target_edit' channel.pk target.pk %}">{% translate "Edit" %}</a>{% endif %}
+  {% if perms.netbox_shelly.delete_channelapplication %}<form class="d-inline" method="post" action="{% url 'plugins:netbox_shelly:target_delete' target.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% translate "Remove link" %}</button></form>{% endif %}
+</li>{% endfor %}</ul>
+<h2>{% translate "Devices" %}</h2>
+{% if memberships and perms.netbox_shelly.delete_membership %}
+<form id="membership-removal" method="post" action="{% url 'plugins:netbox_shelly:app_memberships_remove' channel.pk %}">
+  {% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% translate "Remove selected memberships" %}</button>
+</form>
+{% endif %}
+<ul>{% for row in memberships %}<li>
+{% if perms.netbox_shelly.delete_membership %}<input aria-label="{{ row.device }}" form="membership-removal" type="checkbox" name="memberships" value="{{ row.pk }}">{% endif %}{{ row.device }}
+{% if perms.netbox_shelly.delete_membership %}<form class="d-inline" method="post" action="{% url 'plugins:netbox_shelly:membership_delete' row.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% translate "Remove membership" %}</button></form>{% endif %}
+</li>{% endfor %}</ul>
+<h2>{% translate "Channel conflicts" %}</h2>
+<ul>{% for row in conflicts %}<li><a href="{% url 'plugins:netbox_shelly:app_deployment' row.pk %}">{{ row }}</a> · {{ row.detail }}</li>{% empty %}<li>{% translate "No records." %}</li>{% endfor %}</ul>
+<h2>{% translate "Promotions" %}</h2>
+<ul>{% for event in promotions %}<li>{{ event.revision }} · {{ event.get_state_display }} · {{ event.actor }} · {{ event.created }}</li>{% endfor %}</ul>
+{% endblock %}

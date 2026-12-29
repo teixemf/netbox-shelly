@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-shelly"
-version = "0.1.0"
+version = "0.6.0"
 description = "Independent NetBox plugin for distributing Shelly scripts"
 requires-python = ">=3.12"
 
@@ -12,4 +12,4 @@ requires-python = ">=3.12"
 include = ["netbox_shelly*"]
 
 [tool.setuptools.package-data]
-netbox_shelly = ["templates/netbox_shelly/*.html"]
+netbox_shelly = ["templates/netbox_shelly/*.html", "schemas/*.json", "locale/*/LC_MESSAGES/*"]

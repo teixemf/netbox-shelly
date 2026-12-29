@@ -3,3 +3,6 @@
 **/__pycache__
 development/lab.json
 development/demo-repo
+development/applications-demo-repo
+build
+dist

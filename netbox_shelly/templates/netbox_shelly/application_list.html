@@ -1,0 +1,9 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{% if add_url %}<a href="{{ add_url }}" class="btn btn-primary my-2">{% translate "Add" %}</a>{% endif %}
+<ul class="list-group">{% for row, link in rows %}
+  <li class="list-group-item"><a href="{{ link }}">{{ row }}</a> {% if row.description %}<span class="text-muted">{{ row.description }}</span>{% endif %}</li>
+{% empty %}<li class="list-group-item">{% translate "No records." %}</li>{% endfor %}</ul>
+{% endblock %}

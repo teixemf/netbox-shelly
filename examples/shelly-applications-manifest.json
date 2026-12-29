@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "applications": [
+    {
+      "id": "energy-monitor",
+      "title": "Energy monitor demonstration",
+      "description": "Harmless example of a three-component Shelly application.",
+      "version": "2.4.0-dev",
+      "tags": ["energy", "demo"],
+      "doc": "README.md",
+      "compatibility": {"generations": [2, 3, 4], "min_firmware": "1.0.0"},
+      "parameters": {
+        "interval": {"type": "integer", "default": 30},
+        "token": {"type": "string", "secret": true}
+      },
+      "components": [
+        {"id": "collector", "fname": "energy/collector.js", "start_on_boot": true},
+        {"id": "reporter", "fname": "energy/reporter.js", "depends_on": ["collector"]},
+        {"id": "monitor", "fname": "energy/monitor.js", "depends_on": ["reporter"]}
+      ]
+    },
+    {
+      "id": "watchdog",
+      "title": "Watchdog demonstration",
+      "version": "1.0.0",
+      "components": [{"id": "watchdog", "fname": "watchdog/watchdog.js"}]
+    }
+  ]
+}

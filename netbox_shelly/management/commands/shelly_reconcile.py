@@ -12,5 +12,5 @@ class Command(BaseCommand):
         with main_lock() as acquired:
             if not acquired:
                 raise CommandError("Já decorre uma reconciliação.")
-            job = ShellyReconciliation.enqueue()
+            job = ShellyReconciliation.enqueue(force=True)
         self.stdout.write(self.style.SUCCESS(f"Job {job.pk} colocado na fila."))

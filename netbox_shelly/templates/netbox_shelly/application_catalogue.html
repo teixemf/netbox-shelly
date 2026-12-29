@@ -1,0 +1,39 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Application catalogue" %}{% endblock %}
+{% block content %}
+<form method="get" class="d-flex gap-2 my-3">
+  <label for="source">{% translate "Data Source" %}</label>
+  <select name="source" id="source" class="form-select w-auto">
+    {% for item in sources %}<option value="{{ item.pk }}" {% if item == source %}selected{% endif %}>{{ item }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">{% translate "Discover" %}</button>
+</form>
+{% if error %}<p class="alert alert-warning">{{ error }}</p>{% endif %}
+{% if source and entries %}
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="source" value="{{ source.pk }}">
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>{% translate "Select" %}</th><th>{% translate "Application" %}</th><th>{% translate "Version" %}</th><th>{% translate "Components" %}</th><th>{% translate "Status" %}</th></tr></thead>
+    <tbody>{% for app, imported in entries %}
+      <tr>
+        <td><input aria-label="{{ app.title }}" type="checkbox" name="applications" value="{{ app.id }}"></td>
+        <td><strong>{{ app.title }}</strong> · <code>{{ app.id }}</code><div>{{ app.description }}</div><div>{{ app.tags|join:", " }}</div><code>{{ app.doc }}</code></td>
+        <td>{{ app.version }}<div>{{ app.compatibility }}</div></td>
+        <td>{% for component in app.components %}<div>{{ component.id }} · <code>{{ component.fname }}</code>{% if component.depends_on %} · {{ component.depends_on|join:", " }}{% endif %}</div>{% endfor %}</td>
+        <td>{% if imported %}<a href="{% url 'plugins:netbox_shelly:application' imported %}">{% translate "Imported" %}</a>{% else %}{% translate "Discovered" %}{% endif %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% if perms.netbox_shelly.add_application %}
+  <label for="existing">{% translate "Link to an existing application" %}</label>
+  <select class="form-select w-auto" name="existing" id="existing">
+    <option value="">{% translate "Import as a new application" %}</option>
+    {% for app in existing %}<option value="{{ app.pk }}">{{ app }} · {{ app.identifier }} · #{{ app.pk }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary mt-2">{% translate "Import selected" %}</button>
+  {% endif %}
+</form>
+{% elif not error %}<p>{% translate "Select a synchronized native Data Source with an application manifest." %}</p>{% endif %}
+{% endblock %}

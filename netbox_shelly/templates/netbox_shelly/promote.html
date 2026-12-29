@@ -1,0 +1,25 @@
+{% extends "base/layout.html" %}
+{% block title %}{{ action }} de versão{% endblock %}
+{% block content %}
+  <h1 class="page-title mb-3">{{ action }} de versão</h1>
+  <p>{{ artifact.script }} · {{ artifact.channel }} · <code>{{ artifact.version }}</code></p>
+  <p>Commit <code>{{ artifact.commit }}</code></p>
+  {% if in_branch %}
+    <div class="alert alert-info">A versão entra em vigor após o merge para a main.</div>
+  {% elif confirmation %}
+    <div class="alert alert-warning">Confirma a alteração na main.{% if previous %} A versão actual é <code>{{ previous.version }}</code>.{% endif %}</div>
+  {% endif %}
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% if confirmation %}<input type="hidden" name="confirm" value="{{ confirmation }}">{% endif %}
+    <div class="card-body">
+      {{ form.non_field_errors }}
+      {{ form.channel.label_tag }} {{ form.channel }} {{ form.channel.errors }}
+      <p class="form-text">As associações automáticas do canal passam a seguir esta versão.</p>
+    </div>
+    <div class="card-footer">
+      <button type="submit" class="btn btn-primary">{% if confirmation %}Confirmar alteração{% else %}Guardar{% endif %}</button>
+      <a class="btn btn-outline-secondary" href="{% url 'plugins:netbox_shelly:promotions' %}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

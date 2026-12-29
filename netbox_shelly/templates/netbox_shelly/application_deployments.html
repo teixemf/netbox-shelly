@@ -1,0 +1,13 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Installations" %}{% endblock %}
+{% block content %}
+<div class="table-responsive"><table class="table table-hover">
+<thead><tr><th>{% translate "Device" %}</th><th>{% translate "Application" %}</th><th>{% translate "Desired" %}</th><th>{% translate "Observed" %}</th><th>{% translate "Status" %}</th></tr></thead>
+<tbody>{% for row in page_obj %}
+<tr><td>{{ row.device }}</td><td><a href="{% url 'plugins:netbox_shelly:app_deployment' row.pk %}">{{ row.application }}</a></td><td>{{ row.desired|default:"—" }}</td><td>{{ row.installed|default:"—" }}</td><td>{{ row.get_state_display }} · {{ row.detail }}</td></tr>
+{% empty %}<tr><td colspan="5">{% translate "No records." %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "netbox_shelly/pagination.html" %}
+{% if perms.netbox_shelly.view_installation %}<p><a href="{% url 'plugins:netbox_shelly:history' %}">{% translate "Legacy installation history" %}</a></p>{% endif %}
+{% endblock %}

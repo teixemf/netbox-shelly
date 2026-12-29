@@ -1,0 +1,17 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<form method="post" class="card">
+  {% csrf_token %}
+  <div class="card-body">
+    {{ form.as_p }}
+    {% if preview %}
+      <h2>{% translate "Review changes" %}</h2>
+      <ul>{% for target, revision in preview %}<li>{{ target }} · {{ target.revision|default:"—" }} → {{ revision }}</li>{% endfor %}</ul>
+      <input type="hidden" name="confirm" value="{{ token }}">
+    {% endif %}
+  </div>
+  <div class="card-footer"><button class="btn btn-primary">{% if token %}{% translate "Confirm" %}{% else %}{% translate "Continue" %}{% endif %}</button></div>
+</form>
+{% endblock %}

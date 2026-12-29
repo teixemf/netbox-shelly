@@ -1,0 +1,41 @@
+{% extends "base/layout.html" %}
+{% block title %}Promoções Shelly{% endblock %}
+{% block content %}
+  <h1 class="page-title mb-3">Promoções Shelly</h1>
+  {% if in_branch %}<div class="alert alert-info">As alterações desta branch só entram em vigor após o merge.</div>{% endif %}
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>Script</th><th>Canal de destino</th><th>Acção</th><th>Versão</th><th>Versão anterior</th>
+        <th>Autor</th><th>Aprovação</th><th>Registada</th><th>Actualizada</th></tr></thead>
+      <tbody>{% for entry in page_obj %}
+        <tr>
+          <td>{{ entry.script }}</td><td>{{ entry.channel }}</td><td>{{ entry.get_action_display }}</td>
+          <td><code title="{{ entry.artifact.commit }}">{{ entry.artifact.version }}</code> · {{ entry.artifact.channel }}
+            {% if legacy_write and perms.netbox_shelly.add_promotion and entry.review == "approved" %}
+              <a class="d-block" href="{% url 'plugins:netbox_shelly:restore' entry.pk %}">Repor esta versão</a>
+            {% endif %}
+          </td>
+          <td>{% if entry.previous %}
+            <code title="{{ entry.previous.commit }}">{{ entry.previous.version }}</code>
+            {% if legacy_write and perms.netbox_shelly.add_promotion and entry.review == "approved" %}
+              <a class="d-block" href="{% url 'plugins:netbox_shelly:restore_previous' entry.pk %}">Repor versão anterior</a>
+            {% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ entry.actor }}</td>
+          <td>{{ entry.get_review_display }}
+            {% if entry.reviewer %}<div>{{ entry.reviewer }} · {{ entry.reviewed_at }}</div>{% endif %}
+            {% if entry.review == "pending" and legacy_write and perms.netbox_shelly.change_promotion and not in_branch and entry.requester_id != request.user.pk %}
+              <form method="post" action="{% url 'plugins:netbox_shelly:review_promotion' entry.pk %}" class="d-flex gap-2 mt-1">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-primary" name="decision" value="approved">Aprovar</button>
+                <button class="btn btn-sm btn-outline-danger" name="decision" value="rejected">Rejeitar</button>
+              </form>
+            {% endif %}
+          </td><td>{{ entry.created }}</td><td>{{ entry.last_updated }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="9">Ainda não há promoções.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% include "netbox_shelly/pagination.html" %}
+{% endblock %}

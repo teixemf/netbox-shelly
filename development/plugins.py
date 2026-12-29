@@ -24,7 +24,9 @@ PLUGINS_CONFIG = {
     "netbox_shelly": {
         "git_url": os.getenv("SHELLY_GIT_URL", ""),
         "git_cache": "/var/lib/netbox-shelly/repo",
+        "simulate": os.getenv("SHELLY_SIMULATE", "1") != "0",
         "lab_file": os.getenv("SHELLY_LAB_FILE", ""),
+        "secret_directory": os.getenv("SHELLY_SECRET_DIRECTORY", ""),
         "reconcile_enabled": os.getenv("SHELLY_RECONCILE", "1") == "1",
     }
 }

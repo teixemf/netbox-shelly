@@ -1,0 +1,27 @@
+{% extends "base/layout.html" %}
+{% load i18n %}
+{% block title %}{{ deployment }}{% endblock %}
+{% block content %}
+<p>{% translate "Desired" %} <strong>{{ deployment.desired|default:"—" }}</strong> · {% translate "Observed" %} <strong>{{ deployment.installed|default:"—" }}</strong></p>
+<p>{{ deployment.get_state_display }} · {{ deployment.detail }} · {{ deployment.checked|default:"—" }}</p>
+{% if deployment.hold %}<p class="alert alert-warning">{% translate "Automatic changes are on hold." %}</p>{% endif %}
+{% if perms.netbox_shelly.change_deployment %}<a class="btn btn-secondary" href="{% url 'plugins:netbox_shelly:app_deployment_edit' deployment.pk %}">{% translate "Equipment parameters" %}</a>{% endif %}
+<form method="post" action="{% url 'plugins:netbox_shelly:app_operation' deployment.pk %}" class="my-3">{% csrf_token %}
+  {% if perms.netbox_shelly.install_deployment and not deployment.installed %}<button class="btn btn-primary" name="action" value="install">{% translate "Install" %}</button>{% endif %}
+  {% if perms.netbox_shelly.update_deployment and deployment.installed %}<button class="btn btn-primary" name="action" value="update">{% translate "Update" %}</button>{% endif %}
+  {% if perms.netbox_shelly.uninstall_deployment and deployment.installed %}<button class="btn btn-outline-danger" name="action" value="uninstall">{% translate "Uninstall" %}</button>{% endif %}
+  {% if perms.netbox_shelly.rollback_deployment %}
+    <label for="revision">{% translate "Revision" %}</label>
+    <select name="revision" id="revision">{% for revision in deployment.application.revisions.all %}<option value="{{ revision.pk }}">{{ revision.version }} · r{{ revision.number }}</option>{% endfor %}</select>
+    <button class="btn btn-outline-secondary" name="action" value="rollback">{% translate "Rollback" %}</button>
+  {% endif %}
+</form>
+<h2>{% translate "Managed components" %}</h2>
+<ul>{% for id, slot in deployment.slots.items %}<li>{{ id }} · {{ slot.name }} · #{{ slot.slot }}</li>{% endfor %}</ul>
+<h2>{% translate "Operations" %}</h2>
+<div class="table-responsive"><table class="table table-hover">
+<thead><tr><th>{% translate "Action" %}</th><th>{% translate "Revision" %}</th><th>{% translate "Result" %}</th><th>{% translate "History" %}</th></tr></thead>
+<tbody>{% for operation in page_obj %}<tr><td>{{ operation.get_action_display }}</td><td>{{ operation.revision|default:"—" }}</td><td>{{ operation.get_state_display }} · {{ operation.detail }}{% for phase in operation.components %}<div><code>{{ phase.phase }}</code> · {{ phase.components|join:", " }}</div>{% endfor %}</td><td>{{ operation.actor }} · {{ operation.created }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "netbox_shelly/pagination.html" %}
+{% endblock %}

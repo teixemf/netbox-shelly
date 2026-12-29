@@ -4,7 +4,7 @@ DJANGO = /opt/netbox/venv/bin/python /opt/netbox/netbox/manage.py
 up:
 	python3 development/make_demo_repo.py
 ifneq ($(strip $(BUILD_CA_FILE)),)
-	docker build --secret "id=build_ca,src=$(BUILD_CA_FILE)" -t netbox-shelly:local .
+	docker build --build-arg PYTHON_VERSION --build-arg SHELLY_BRANCHING --build-arg NETBOX_VERSION --build-arg BRANCHING_VERSION --secret "id=build_ca,src=$(BUILD_CA_FILE)" -t netbox-shelly:local .
 	docker compose up --no-build -d --wait
 else
 	docker compose up --build -d --wait

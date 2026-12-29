@@ -1,0 +1,14 @@
+{% extends "generic/object.html" %}
+{% load i18n %}
+{% block content %}
+<h2>{% translate "Distribution Channels" %}</h2>
+<ul>{% for row in memberships %}<li><a href="{% url 'plugins:netbox_shelly:app_channel' row.channel_id %}">{{ row.channel }}</a></li>{% endfor %}</ul>
+{% if perms.netbox_shelly.add_membership %}
+<details class="my-3"><summary>{% translate "Associate devices" %}</summary>
+<ul>{% for channel in available_channels %}<li><a href="{% url 'plugins:netbox_shelly:app_memberships' channel.pk %}?device={{ object.pk }}">{{ channel }}</a></li>{% endfor %}</ul>
+</details>{% endif %}
+<h2>{% translate "Authorized applications" %}</h2>
+<ul>{% for target in available %}<li>{{ target.application }} · {{ target.channel }} · {{ target.revision }}</li>{% endfor %}</ul>
+<h2>{% translate "Installations" %}</h2>
+<ul>{% for row in deployments %}<li><a href="{% url 'plugins:netbox_shelly:app_deployment' row.pk %}">{{ row.application }}</a> · {{ row.get_state_display }} · {% translate "Desired" %} {{ row.desired|default:"—" }} · {% translate "Observed" %} {{ row.installed|default:"—" }}</li>{% endfor %}</ul>
+{% endblock %}
