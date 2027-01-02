@@ -576,6 +576,9 @@ msgstr "A origem pertence a outra aplicação."
 msgid "The source changed during discovery. Try again after synchronization."
 msgstr "A origem mudou durante a descoberta. Tenta novamente após a sincronização."
 
+msgid "The source is busy or was removed. Try again."
+msgstr "A origem está ocupada ou foi removida. Tenta novamente."
+
 msgid "The source channel does not authorize this revision."
 msgstr "O canal de origem não autoriza esta revisão."
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+- Corrige a abertura da página nativa de uma Data Source no NetBox.
+- Simplifica a consulta do seletor de origens e evita ler o catálogo duas vezes ao importar.
+- A importação avisa quando a origem está ocupada. A reconciliação volta a verificá-la no ciclo seguinte.
+
 ## 0.6.0
 
 - Catálogo de aplicações a partir de Data Sources e Data Files nativos e de um manifesto versionado.

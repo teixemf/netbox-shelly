@@ -9,7 +9,7 @@ Usa um NetBox 4.7.x com PostgreSQL e o worker configurado. O Python tem de cumpr
 Instala a wheel no ambiente Python do NetBox. O exemplo assume uma instalação em `/opt/netbox`.
 
 ```sh
-/opt/netbox/venv/bin/python -m pip install dulwich ./netbox_shelly-0.6.0-py3-none-any.whl
+/opt/netbox/venv/bin/python -m pip install dulwich ./netbox_shelly-0.6.1-py3-none-any.whl
 ```
 
 Acrescenta `netbox_shelly` à lista `PLUGINS` do NetBox. Aplica as migrações e recolhe os recursos estáticos antes de reiniciar o serviço web e o worker.

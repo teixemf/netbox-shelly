@@ -80,7 +80,9 @@ def observe(origin, source, entry):
 
 @transaction.atomic
 def import_applications(source_id, selection, *, files=None, existing=None):
-    source = DataSource.objects.select_for_update().get(pk=source_id)
+    source = DataSource.objects.select_for_update(skip_locked=True, no_key=True).filter(pk=source_id).first()
+    if source is None:
+        raise ManifestError(_("The source is busy or was removed. Try again."))
     catalogue = source_catalogue(source, files=files)
     if not selection or not set(selection) <= catalogue.keys():
         raise ManifestError(_("Select applications from the current catalogue."))
@@ -99,8 +101,9 @@ def import_applications(source_id, selection, *, files=None, existing=None):
 
 @transaction.atomic
 def refresh_source(source_id):
-    source = DataSource.objects.select_for_update().get(pk=source_id)
-    if source.status != DataSourceStatusChoices.COMPLETED or not source.enabled or not source.last_synced:
+    source = DataSource.objects.select_for_update(skip_locked=True, no_key=True).filter(pk=source_id).first()
+    if (source is None or source.status != DataSourceStatusChoices.COMPLETED
+            or not source.enabled or not source.last_synced):
         return
     origins = list(ApplicationOrigin.objects.filter(
         source=source, application__archived=False,

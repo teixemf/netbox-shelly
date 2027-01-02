@@ -7,8 +7,9 @@ from importlib.util import find_spec
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.db import connection
 from django.db.models import ProtectedError
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import override
@@ -62,7 +63,7 @@ def sync_stamp(source):
 
 class ApplicationTest(TestCase):
     def setUp(self):
-        self.source = DataSource.objects.create(name="Git example", type="git", source_url="/unused")
+        self.source = DataSource.objects.create(name="Git example", type="git", source_url="/unused", parameters={})
         self.manifest = definition()
         file(self.source, MANIFEST, json.dumps(self.manifest))
         for name in ("collect.js", "report.js", "monitor.js", "watchdog.js", "README.md"):
@@ -170,6 +171,26 @@ class ApplicationTest(TestCase):
         self.assertEqual(app.revisions.count(), 1)
         import_applications(source2.pk, ["watchdog"])
         self.assertEqual(Application.objects.count(), 2)
+
+    def test_native_data_source_detail_opens_before_and_after_import(self):
+        route = self.source.get_absolute_url()
+        self.assertContains(self.client.get(route), self.source.name)
+        import_applications(self.source.pk, ["energy"])
+        self.assertContains(self.client.get(route), self.source.name)
+
+    def test_catalogue_source_selector_includes_only_candidates_and_imported_sources(self):
+        import_applications(self.source.pk, ["energy"])
+        self.source.datafiles.filter(path=MANIFEST).delete()
+        candidate = DataSource.objects.create(name="Candidate", type="git", source_url="/candidate")
+        file(candidate, MANIFEST, "{}")
+        for index in range(10):
+            file(candidate, f"file-{index}.js", "")
+        unrelated = DataSource.objects.create(name="Unrelated", type="git", source_url="/unrelated")
+        file(unrelated, "README.md", "")
+
+        response = self.client.get(reverse("plugins:netbox_shelly:application_catalogue"))
+        self.assertEqual(response.status_code, 200)
+        self.assertCountEqual(response.context["sources"], [candidate, self.source])
 
     def test_full_simulated_acceptance_with_conflict_and_recovery(self):
         import_applications(self.source.pk, ["energy"])
@@ -315,6 +336,50 @@ class ApplicationTest(TestCase):
                 self.source.save()
                 self.source.sync()
                 self.assertEqual(source_catalogue(self.source)["energy"][1]["components"][0]["code"], expected)
+            catalogue = reverse("plugins:netbox_shelly:application_catalogue")
+            self.assertContains(self.client.get(self.source.get_absolute_url()), self.source.name)
+            self.assertRedirects(
+                self.client.post(catalogue, {"source": self.source.pk, "applications": ["energy"]}),
+                f"{catalogue}?source={self.source.pk}",
+            )
+            self.assertTrue(ApplicationOrigin.objects.filter(source=self.source, application__identifier="energy").exists())
+            self.assertContains(self.client.get(self.source.get_absolute_url()), self.source.name)
+
+
+class BusySourceTest(TransactionTestCase):
+    def test_import_and_refresh_do_not_wait_for_busy_source(self):
+        source = DataSource.objects.create(name="Busy Git source", type="git", source_url="/unused")
+        file(source, MANIFEST, json.dumps(definition()))
+        for name in ("collect.js", "report.js", "monitor.js", "watchdog.js", "README.md"):
+            file(source, name, f"print({name!r});")
+        sync_stamp(source)
+        import_applications(source.pk, ["energy"])
+        origin = ApplicationOrigin.objects.get(source=source)
+        file(source, "collect.js", "print(2);")
+        sync_stamp(source)
+
+        self.client.force_login(get_user_model().objects.create_superuser("import-operator"))
+        catalogue = reverse("plugins:netbox_shelly:application_catalogue")
+        with connection.Database.connect(**connection.get_connection_params()) as writer, writer.cursor() as cursor:
+            cursor.execute("SELECT id FROM core_datasource WHERE id = %s FOR UPDATE", (source.pk,))
+            try:
+                # Bound the regression test even if a future change reintroduces a blocking row lock.
+                with connection.cursor() as reader:
+                    reader.execute("SET lock_timeout = '2s'")
+                response = self.client.post(catalogue, {"source": source.pk, "applications": ["watchdog"]}, follow=True)
+                self.assertRedirects(response, f"{catalogue}?source={source.pk}")
+                self.assertContains(response, "The source is busy or was removed.")
+                self.assertFalse(Application.objects.filter(identifier="watchdog").exists())
+                refresh_source(source.pk)
+                self.assertEqual(origin.application.revisions.count(), 1)
+            finally:
+                with connection.cursor() as reader:
+                    reader.execute("RESET lock_timeout")
+
+        refresh_source(source.pk)
+        self.assertEqual(origin.application.revisions.count(), 2)
+        self.client.post(catalogue, {"source": source.pk, "applications": ["watchdog"]})
+        self.assertTrue(ApplicationOrigin.objects.filter(source=source, application__identifier="watchdog").exists())
 
 
 class FakeComponents:

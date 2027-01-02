@@ -5,7 +5,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.core.signing import Signer
 from django.db import IntegrityError, transaction
-from django.db.models import Count, ProtectedError, Q
+from django.db.models import Count, Exists, OuterRef, ProtectedError
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -57,18 +57,8 @@ def row_actions(rows, route):
 def application_catalogue(request):
     files = DataFile.objects.restrict(request.user, "view")
     origins = DataSource.objects.restrict(request.user, "view")
-    known_sources = ApplicationOrigin.objects.filter(
-        application__in=Application.objects.restrict(request.user, "view"),
-    ).exclude(source__isnull=True).values("source_id")
-    sources = origins.filter(Q(datafiles__in=files.filter(path=MANIFEST)) | Q(pk__in=known_sources)).distinct()
     source_id = request.POST.get("source") or request.GET.get("source")
     source = get_object_or_404(origins, pk=source_id) if source_id and source_id.isdecimal() and len(source_id) < 19 else None
-    catalogue, error = {}, ""
-    if source:
-        try:
-            catalogue = source_catalogue(source, files=files)
-        except ManifestError as exc:
-            error = str(exc)
     if request.method == "POST":
         require_main()
         if source is None or not request.user.has_perm("netbox_shelly.add_application"):
@@ -92,8 +82,19 @@ def application_catalogue(request):
         else:
             messages.success(request, _("Selected applications were imported."))
         return redirect(f"{url('application_catalogue')}?source={source.pk}")
+
+    manifests = files.filter(source_id=OuterRef("pk"), path=MANIFEST)
+    known_sources = ApplicationOrigin.objects.filter(
+        source_id=OuterRef("pk"), application__in=Application.objects.restrict(request.user, "view"),
+    )
+    sources = origins.filter(Exists(manifests) | Exists(known_sources))
+    catalogue, error = {}, ""
     imported = {}
     if source:
+        try:
+            catalogue = source_catalogue(source, files=files)
+        except ManifestError as exc:
+            error = str(exc)
         imported = dict(ApplicationOrigin.objects.filter(
             source=source, application__in=Application.objects.restrict(request.user, "view"),
         ).values_list("application__identifier", "application_id"))

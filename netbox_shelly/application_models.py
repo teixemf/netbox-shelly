@@ -47,7 +47,8 @@ class Revision(models.Model):
 
 class ApplicationOrigin(models.Model):
     application = models.ForeignKey(Application, on_delete=models.PROTECT, related_name="origins")
-    source = models.ForeignKey("core.DataSource", on_delete=models.SET_NULL, null=True)
+    # Keep this internal model out of the native Data Source related-objects panel.
+    source = models.ForeignKey("core.DataSource", on_delete=models.SET_NULL, null=True, related_name="+")
     source_name = models.CharField(max_length=100)
     synced_at = models.DateTimeField(null=True)
     error = models.CharField(max_length=240, blank=True)

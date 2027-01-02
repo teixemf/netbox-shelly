@@ -4,7 +4,7 @@ from netbox.plugins import PluginConfig
 class ShellyConfig(PluginConfig):
     name = "netbox_shelly"
     verbose_name = "Shelly"
-    version = "0.6.0"
+    version = "0.6.1"
     base_url = "shelly"
     min_version = "4.7.0"
     max_version = "5.0.99"
